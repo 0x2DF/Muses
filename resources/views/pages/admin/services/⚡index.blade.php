@@ -54,7 +54,7 @@ new #[Title('Services')] class extends Component {
     <x-admin.table-card :placeholder="__('Search services…')" :count="$this->services->total()">
         @forelse ($this->services as $service)
             <x-admin.row wire:key="service-{{ $service->id }}">
-                <x-slot:media><x-admin.avatar :name="$service->name" icon="squares-2x2" /></x-slot:media>
+                <x-slot:media><x-admin.avatar :name="$service->name" :image="$service->logoUrl()" :fa-icon="$service->icon" icon="squares-2x2" /></x-slot:media>
                 <x-slot:title>{{ $service->name }}</x-slot:title>
                 <x-slot:meta>{{ $service->url }}</x-slot:meta>
                 <x-slot:badges>

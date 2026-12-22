@@ -110,6 +110,17 @@ class ContentManagementTest extends TestCase
         Storage::disk('public')->assertMissing('services/logos/kept.png');
     }
 
+    public function test_the_service_list_shows_each_logo_or_icon(): void
+    {
+        $withLogo = Service::factory()->create(['logo' => 'services/logos/a.png', 'icon' => 'bolt']);
+        Service::factory()->create(['icon' => 'rocket']);
+
+        Livewire::test('pages::admin.services.index')
+            ->assertSeeHtml($withLogo->logoUrl())
+            ->assertSeeHtml('fa-rocket')
+            ->assertDontSeeHtml('fa-bolt');
+    }
+
     public function test_service_can_be_created_edited_and_deleted(): void
     {
         Livewire::test('pages::admin.services.form')
