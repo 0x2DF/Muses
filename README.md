@@ -81,11 +81,19 @@ Seeders for projects and services, and their images, are gitignored because they
 
 At first only the PC running the app can reach it. Add other devices under `/admin/devices`, as a single address or a range such as `192.168.1.0/24`.
 
+Then set `APP_URL` in `.env` to this PC's address, such as `http://192.168.1.10:8000`, [build the assets](#running-without-vite) and start the server so that it listens on your network:
+
+```powershell
+php artisan serve --host=0.0.0.0
+```
+
 ## Development
 
 ```powershell
 composer run dev
 ```
+
+This starts the PHP server and Vite, which serves the CSS and JavaScript and picks up your changes as you edit. Stop it with Ctrl+C.
 
 Open <http://localhost:8000>. The admin area is at `/admin`.
 
@@ -95,11 +103,19 @@ The tests also check formatting and types:
 composer test
 ```
 
-To build the front-end assets:
+## Running without Vite
+
+To use the app rather than work on it, build the assets once and start only PHP:
 
 ```powershell
 npm run build
 ```
+
+```powershell
+php artisan serve
+```
+
+Build again after changing anything in `resources`. If the page has no styling, delete `public/hot`, which Vite can leave behind when it is killed.
 
 ## Under the hood
 
