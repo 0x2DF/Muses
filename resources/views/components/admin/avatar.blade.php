@@ -1,4 +1,4 @@
-@props(['name', 'image' => null, 'icon' => null, 'size' => 'size-11'])
+@props(['name', 'image' => null, 'icon' => null, 'faIcon' => null, 'size' => 'size-11'])
 
 {{-- Thumbnail if there is an image, otherwise a gradient tile whose colour is derived from the name. --}}
 @php
@@ -10,6 +10,8 @@
      @if (! $image) style="background: {{ $gradient }}" @endif>
     @if ($image)
         <img src="{{ $image }}" alt="" class="size-full object-cover">
+    @elseif ($faIcon)
+        <span class="fa-solid fa-{{ $faIcon }} text-lg" aria-hidden="true"></span>
     @elseif ($icon)
         <flux:icon :name="$icon" class="size-5" />
     @else
