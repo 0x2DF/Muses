@@ -148,6 +148,7 @@
     .group-head:hover { background: rgb(255 255 255 / 0.08); }
     .chevron { width: 10px; font-size: 0.8em; transition: transform 0.15s; }
     .is-open > .chevron { transform: rotate(90deg); }
+    .app-logo { display: inline-block; flex: none; width: 1.4em; height: 1.4em; border-radius: 22%; object-fit: cover; vertical-align: middle; }
     .group-icon { width: 18px; text-align: center; }
     .group-count { margin-left: auto; opacity: 0.6; }
     .group-body .row { padding-left: 28px; }
@@ -166,6 +167,7 @@
     .panel .address + p { margin-top: 0.6em; }
     .row .dot { margin: 0; }
     .row-icon { width: 22px; text-align: center; opacity: 0.85; }
+    .row-icon.app-logo { height: 22px; opacity: 1; }
     .pill { display: inline-block; padding: 1px 12px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 20px; font-size: 0.8em; }
     .pill .dot { margin-right: 7px; }
 
@@ -177,6 +179,7 @@
     .panel p { margin: 0.9em 0; }
     .panel-icon { --fa-display: none; float: right; margin: 0 0 10px 24px; font-size: 4.5em; opacity: 0.9; @variant md { --fa-display: block; } }
     .panel-icon.mono { display: none; @variant md { display: grid; } width: 1.2em; height: 1.2em; font-size: 3.5em; }
+    .panel-icon.app-logo { display: none; @variant md { display: block; } width: 1em; height: 1em; opacity: 1; }
     .panel-actions { display: flex; flex-wrap: wrap; clear: both; gap: 12px; align-items: center; }
 
     /* Web: the server in the middle, the services around it. */
@@ -207,6 +210,7 @@
     .node-button { display: grid; justify-items: center; gap: 5px; width: 100%; cursor: pointer; }
     @keyframes bob { 50% { transform: translate(-50%, calc(-50% - 5px)); } }
     .orb { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border: 2px solid rgb(255 255 255 / 0.4); border-radius: 50%; background: rgb(10 14 24 / 0.72); font-size: 1.2em; transition: transform 0.12s, background-color 0.12s, color 0.12s; backdrop-filter: blur(3px); }
+    .orb .app-logo { width: 36px; height: 36px; border-radius: 50%; }
     .orb::after { content: ''; position: absolute; top: -2px; right: -2px; width: 12px; height: 12px; border: 2px solid #0a0e18; border-radius: 50%; background: rgb(255 255 255 / 0.4); }
     .node.is-online .orb { border-color: #5ee08a; box-shadow: 0 0 18px rgb(94 224 138 / 0.35); }
     .node.is-online .orb::after { background: #5ee08a; }

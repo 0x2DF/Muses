@@ -24,6 +24,7 @@ class ServiceFactory extends Factory
             'description' => fake()->sentence(10),
             'url' => fake()->url(),
             'icon' => fake()->randomElement(Service::ICONS),
+            'logo' => null,
             'category_id' => null,
             'popup_style' => 'text',
             'images' => null,

@@ -76,6 +76,40 @@ class ContentManagementTest extends TestCase
         Storage::disk('public')->assertMissing($image);
     }
 
+    public function test_a_service_logo_is_replaced_removed_and_deleted_with_the_service(): void
+    {
+        $service = Service::factory()->create();
+
+        Livewire::test('pages::admin.services.form', ['service' => $service])
+            ->set('logoUpload', UploadedFile::fake()->create('first.png', 10, 'image/png'))
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $first = $service->refresh()->logo;
+        Storage::disk('public')->assertExists($first);
+        $this->get(route('home'))->assertSee($service->logoUrl());
+
+        Livewire::test('pages::admin.services.form', ['service' => $service])
+            ->set('logoUpload', UploadedFile::fake()->create('second.png', 10, 'image/png'))
+            ->call('save');
+
+        $second = $service->refresh()->logo;
+        Storage::disk('public')->assertMissing($first);
+
+        Livewire::test('pages::admin.services.form', ['service' => $service])
+            ->set('removeLogo', true)
+            ->call('save');
+
+        $this->assertNull($service->refresh()->logo);
+        Storage::disk('public')->assertMissing($second);
+
+        Storage::disk('public')->put('services/logos/kept.png', 'x');
+        $service->update(['logo' => 'services/logos/kept.png']);
+        $service->delete();
+
+        Storage::disk('public')->assertMissing('services/logos/kept.png');
+    }
+
     public function test_service_can_be_created_edited_and_deleted(): void
     {
         Livewire::test('pages::admin.services.form')

@@ -22,6 +22,8 @@ new #[Title('Service')] class extends Component {
     public string $description = '';
     public string $url = '';
     public string $icon = '';
+    public ?TemporaryUploadedFile $logoUpload = null;
+    public bool $removeLogo = false;
     public int|string $category_id = '';
     public string $popup_style = 'text';
 
@@ -59,6 +61,7 @@ new #[Title('Service')] class extends Component {
             'description' => ['required', 'string', 'max:2000'],
             'url' => ['required', 'url:http,https', 'max:255'],
             'icon' => ['nullable', Rule::in(Service::ICONS)],
+            'logoUpload' => ['nullable', 'image', 'max:2048'],
             'category_id' => ['nullable', Rule::exists(Category::class, 'id')],
             'popup_style' => ['required', Rule::in(array_keys(Service::POPUP_STYLES))],
             'photos' => ['array', 'max:'.(Service::MAX_IMAGES - count($this->keptImages()))],
@@ -68,7 +71,7 @@ new #[Title('Service')] class extends Component {
             'sort_order' => ['required', 'integer', 'min:0', 'max:100000'],
         ]);
 
-        unset($validated['photos'], $validated['captions']);
+        unset($validated['photos'], $validated['captions'], $validated['logoUpload']);
         $validated['icon'] = $this->icon ?: null;
         $validated['category_id'] = $this->category_id ?: null;
 
@@ -80,6 +83,12 @@ new #[Title('Service')] class extends Component {
         }
 
         $validated['images'] = $images ?: null;
+
+        if ($this->logoUpload) {
+            $validated['logo'] = (string) $this->logoUpload->store('services/logos', 'public');
+        } elseif ($this->removeLogo) {
+            $validated['logo'] = null;
+        }
 
         $this->service ? $this->service->update($validated) : Service::create($validated);
 
@@ -132,6 +141,18 @@ new #[Title('Service')] class extends Component {
                 </flux:select>
             </div>
 
+            <div class="space-y-3">
+                <flux:input wire:model="logoUpload" type="file" accept="image/*" :label="__('Logo')" :description="__('Shown instead of the icon. A square image, up to 2 MB.')" />
+                <flux:error name="logoUpload" />
+
+                @if ($service?->logo)
+                    <div class="flex items-center gap-3">
+                        <img src="{{ $service->logoUrl() }}" alt="" class="size-12 rounded-md object-cover">
+                        <flux:checkbox wire:model="removeLogo" :label="__('Remove logo')" />
+                    </div>
+                @endif
+            </div>
+
             <flux:select wire:model="popup_style" :label="__('Popup on the landing page')">
                 @foreach (Service::POPUP_STYLES as $value => $label)
                     <flux:select.option :value="$value">{{ __($label) }}</flux:select.option>
@@ -159,6 +180,6 @@ new #[Title('Service')] class extends Component {
             <flux:switch wire:model="is_published" :label="__('Published')" />
         </x-admin.section>
 
-        <x-admin.actions :cancel="route('admin.services.index')" target="save, photos" />
+        <x-admin.actions :cancel="route('admin.services.index')" target="save, photos, logoUpload" />
     </form>
 </x-admin.page>

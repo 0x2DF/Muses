@@ -17,13 +17,14 @@ use Illuminate\Support\Facades\Storage;
  * @property string $description
  * @property string $url
  * @property string|null $icon
+ * @property string|null $logo
  * @property int|null $category_id
  * @property string $popup_style
  * @property list<array{path: string, caption: string|null}>|null $images
  * @property bool $is_published
  * @property int $sort_order
  */
-#[Fillable(['name', 'slug', 'description', 'url', 'icon', 'category_id', 'popup_style', 'images', 'is_published', 'sort_order'])]
+#[Fillable(['name', 'slug', 'description', 'url', 'icon', 'logo', 'category_id', 'popup_style', 'images', 'is_published', 'sort_order'])]
 class Service extends Model
 {
     /** @use HasFactory<ServiceFactory> */
@@ -218,9 +219,22 @@ class Service extends Model
     /**
      * @return list<string>
      */
+    public function uploadColumns(): array
+    {
+        return ['images', 'logo'];
+    }
+
+    /**
+     * @return list<string>
+     */
     public function pathsIn(mixed $value): array
     {
-        return is_array($value) ? array_column($value, 'path') : [];
+        return is_array($value) ? array_column($value, 'path') : (is_string($value) && $value !== '' ? [$value] : []);
+    }
+
+    public function logoUrl(): ?string
+    {
+        return $this->logo ? Storage::disk('public')->url($this->logo) : null;
     }
 
     /**
